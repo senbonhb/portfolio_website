@@ -19,7 +19,7 @@ import SoundToggle from "@/components/SoundToggle";
 import { sound } from "@/lib/soundEngine";
 
 const WEB3FORMS_KEY =
-  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "YOUR_WEB3FORMS_ACCESS_KEY";
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "18b56a25-517a-416f-9dd5-ea96d7ea6a13";
 
 const TARGET_EMAIL = "by.augusuts.info@gmail.com";
 
@@ -35,7 +35,7 @@ const PROCESS_STEPS = [
   },
   {
     step: "02",
-    title: "Bare-Metal Build",
+    title: "Bare Metal Build",
     desc: "Hand-coded Next.js + custom motion & art. Zero bloated templates or laggy scripts.",
     bg: "bg-[#b9dbc4]",
     tilt: "rotate-0 sm:rotate-1",
@@ -67,7 +67,7 @@ interface BundleTier {
 const BUNDLES: BundleTier[] = [
   {
     id: "launchpad",
-    tag: "BUNDLE 01 · STARTER / SOLO",
+    tag: "BUNDLE 1 · STARTER",
     name: "Launchpad",
     basePrice: 4999,
     priceSub: "3–4 days · 1 revision",
@@ -84,7 +84,7 @@ const BUNDLES: BundleTier[] = [
   },
   {
     id: "craft-engine",
-    tag: "BUNDLE 02 · MOST POPULAR",
+    tag: "BUNDLE 2 · MOST POPULAR",
     name: "Craft Engine",
     basePrice: 12999,
     priceSub: "7–10 days · 3 revisions",
@@ -103,7 +103,7 @@ const BUNDLES: BundleTier[] = [
   },
   {
     id: "full-stack-lab",
-    tag: "BUNDLE 03 · PRODUCT / SAAS",
+    tag: "BUNDLE 3 · PRODUCT",
     name: "Full-Stack Lab",
     basePrice: 24999,
     priceSub: "2–3 weeks · 5 revisions",
@@ -472,7 +472,7 @@ export default function HirePage() {
               <span className="inline-block px-2 sm:px-2.5 bg-[#E4E835] border-2 border-black">
                 soul &amp; speed
               </span>{" "}
-              — zero AI-template sludge.
+                zero AI template sludge.
             </p>
 
             {/* Action Buttons */}
@@ -483,7 +483,7 @@ export default function HirePage() {
                 onClick={() => sound.play("key-click")}
                 className="w-full sm:w-auto justify-center px-6 py-3.5 border-2 border-black bg-[#111111] hover:bg-[#B82929] text-[#eae6de] hover:text-[#f7f3eb] font-mono text-xs sm:text-sm font-bold uppercase tracking-widest shadow-[4px_4px_0px_#DE9E48] transition-colors inline-flex items-center"
               >
-                VIEW INR BUNDLES ↓
+                VIEW INR BUNDLES
               </a>
 
               <button
@@ -492,7 +492,7 @@ export default function HirePage() {
                 onClick={() => handleSelectBundle("custom-build")}
                 className="w-full sm:w-auto justify-center px-6 py-3.5 border-2 border-black bg-[#f7f4ed] hover:bg-[#DE9E48] text-black font-mono text-xs sm:text-sm font-bold uppercase tracking-widest shadow-[4px_4px_0px_#000000] transition-colors cursor-pointer inline-flex items-center"
               >
-                SCOPE A CUSTOM BUILD →
+                SCOPE A CUSTOM BUILD
               </button>
             </div>
 
@@ -975,7 +975,6 @@ export default function HirePage() {
                 className="self-center lg:self-auto font-mono text-xs font-bold uppercase tracking-widest underline decoration-2 underline-offset-4 hover:text-[#B82929] inline-flex items-center gap-1 py-1"
               >
                 <span>← BACK TO HOME</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </form>

@@ -56,8 +56,8 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      "SENBON.HB - Hiten Balara | Mechatronics Architect, Robotics R&D & Web Studio",
-    template: "%s | SENBON.HB (Hiten Balara)",
+      "SENBON.HB",
+    template: "",
   },
   description:
     "Official portfolio and web architecture studio of SENBON.HB (Hiten Balara, formerly Augustus) - Jaipur-based Mechatronics Architect, Robotics R&D Engineer, and Founder of DevSora (AIC MUJ). Creator of RIO, SignifyAI, VISOR, and bespoke Next.js web builds.",

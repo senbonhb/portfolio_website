@@ -1,11 +1,11 @@
 // filepath: app/hire/layout.tsx
 import type { Metadata } from "next";
 
-const SITE_URL = "https://sonbonhb.com";
+const SITE_URL = "https://senbonhb.com";
 
 export const metadata: Metadata = {
   title:
-    "Hire SENBON.HB Web Studio - INR Web Development Bundles & Custom Builds",
+    "SENBON.HB | HIRE",
   description:
     "Commission bespoke, high-speed Next.js websites and full-stack web apps built by SENBON.HB (Hiten Balara). Transparent INR packages: Launchpad (₹4,999), Craft Engine (₹12,999), Full-Stack Lab (₹24,999), or Custom Scoped Builds.",
   keywords: [
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Hire SENBON.HB (Hiten Balara) - Web Studio, INR Bundles & Custom Builds",
+      "SENBON.HB",
     description:
       "Bespoke websites engineered with soul & speed - zero AI-template sludge. Launchpad (₹4,999), Craft Engine (₹12,999), Full-Stack Lab (₹24,999), or Custom Build.",
     url: `${SITE_URL}/hire`,
-    siteName: "SENBON.HB - Hiten Balara",
+    siteName: "HIRE",
     type: "website",
     images: [
       {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hire SENBON.HB (Hiten Balara) - Web Studio & INR Packages",
+    title: "Hire SENBON.HB - Web Studio & INR Packages",
     description:
       "Launchpad (₹4,999) · Craft Engine (₹12,999) · Full-Stack Lab (₹24,999) · Custom Scoped Builds.",
     images: ["/hb.png"],
