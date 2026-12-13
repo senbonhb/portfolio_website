@@ -19,9 +19,11 @@ import SoundToggle from "@/components/SoundToggle";
 import { sound } from "@/lib/soundEngine";
 
 const WEB3FORMS_KEY =
-  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "18b56a25-517a-416f-9dd5-ea96d7ea6a13";
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "YOUR_WEB3FORMS_ACCESS_KEY";
 
-const TARGET_EMAIL = "by.augustus.info@gmail.com";
+const TARGET_EMAIL = "by.augusuts.info@gmail.com";
+
+const formatINR = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
 const PROCESS_STEPS = [
   {
@@ -51,7 +53,7 @@ interface BundleTier {
   id: string;
   tag: string;
   name: string;
-  price: string;
+  basePrice: number | null;
   priceSub: string;
   note: string;
   featured?: boolean;
@@ -67,7 +69,7 @@ const BUNDLES: BundleTier[] = [
     id: "launchpad",
     tag: "BUNDLE 01 · STARTER / SOLO",
     name: "Launchpad",
-    price: "₹4,999",
+    basePrice: 4999,
     priceSub: "3–4 days · 1 revision",
     note: "clean 1-page flagship",
     tapeLeft: "bg-[#233391]/35",
@@ -84,7 +86,7 @@ const BUNDLES: BundleTier[] = [
     id: "craft-engine",
     tag: "BUNDLE 02 · MOST POPULAR",
     name: "Craft Engine",
-    price: "₹12,999",
+    basePrice: 12999,
     priceSub: "7–10 days · 3 revisions",
     note: "full multi-page brand world",
     featured: true,
@@ -103,7 +105,7 @@ const BUNDLES: BundleTier[] = [
     id: "full-stack-lab",
     tag: "BUNDLE 03 · PRODUCT / SAAS",
     name: "Full-Stack Lab",
-    price: "₹24,999",
+    basePrice: 24999,
     priceSub: "2–3 weeks · 5 revisions",
     note: "web app + backend + logic",
     tapeLeft: "bg-[#247034]/40",
@@ -121,7 +123,7 @@ const BUNDLES: BundleTier[] = [
     id: "custom-build",
     tag: "CUSTOM · SCOPED TO SPEC",
     name: "Custom Build",
-    price: "Scoped Quote",
+    basePrice: null,
     priceSub: "priced strictly by what you need",
     note: "you pick the exact parts",
     isCustom: true,
@@ -137,10 +139,20 @@ const BUNDLES: BundleTier[] = [
   },
 ];
 
-const ADDON_STAMPS = [
+interface AddonStamp {
+  label: string;
+  amount: number;
+  bg: string;
+  text: string;
+  tilt: string;
+  badge: string;
+  badgeBg: string;
+}
+
+const ADDON_STAMPS: AddonStamp[] = [
   {
     label: "3D / WebGL Model",
-    price: "+₹2,499",
+    amount: 2499,
     bg: "bg-[#DE9E48]",
     text: "text-black",
     tilt: "rotate-0 sm:-rotate-1",
@@ -149,7 +161,7 @@ const ADDON_STAMPS = [
   },
   {
     label: "Tactile Sound FX",
-    price: "+₹1,499",
+    amount: 1499,
     bg: "bg-[#247034]",
     text: "text-[#f7f3eb]",
     tilt: "rotate-0 sm:rotate-1",
@@ -158,7 +170,7 @@ const ADDON_STAMPS = [
   },
   {
     label: "Brand & Copy Kit",
-    price: "+₹1,999",
+    amount: 1999,
     bg: "bg-[#B82929]",
     text: "text-[#f7f3eb]",
     tilt: "rotate-0 sm:rotate-1",
@@ -167,7 +179,7 @@ const ADDON_STAMPS = [
   },
   {
     label: "72h Rush Delivery",
-    price: "+₹2,999",
+    amount: 2999,
     bg: "bg-[#233391]",
     text: "text-[#f7f3eb]",
     tilt: "rotate-0 sm:-rotate-1",
@@ -203,6 +215,20 @@ export default function HirePage() {
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
+  const addonsTotal = ADDON_STAMPS.reduce(
+    (sum, item) => (selectedAddons.includes(item.label) ? sum + item.amount : sum),
+    0
+  );
+
+  const getTierDisplayPrice = (tier: BundleTier) => {
+    if (tier.basePrice === null) {
+      return addonsTotal > 0
+        ? `Scoped + ${formatINR(addonsTotal)}`
+        : "Scoped Quote";
+    }
+    return formatINR(tier.basePrice + addonsTotal);
+  };
+
   const handleSelectBundle = (bundleId: string) => {
     sound.play("key-click");
     setSelectedBundle(bundleId);
@@ -229,14 +255,25 @@ export default function HirePage() {
   const activeTier =
     BUNDLES.find((b) => b.id === selectedBundle) || BUNDLES[1];
 
+  const activeTierPriceLabel = getTierDisplayPrice(activeTier);
+
   const buildBriefText = () => {
+    const addonDetails = ADDON_STAMPS.filter((a) =>
+      selectedAddons.includes(a.label)
+    ).map((a) => `${a.label} (+${formatINR(a.amount)})`);
+
     const lines = [
-      `Hi Augustus — I want to commission a web build.`,
+      `Hi SonbonHB - I want to commission a web build.`,
       ``,
-      `• Selected Tier: ${activeTier.name} (${activeTier.price})`,
-      selectedAddons.length > 0
-        ? `• Add-Ons: ${selectedAddons.join(", ")}`
+      `• Selected Tier: ${activeTier.name} (${
+        activeTier.basePrice !== null
+          ? `Base ${formatINR(activeTier.basePrice)}`
+          : "Scoped Quote"
+      })`,
+      addonDetails.length > 0
+        ? `• Add-Ons: ${addonDetails.join(", ")}`
         : null,
+      `• Estimated Total: ${activeTierPriceLabel}`,
       selectedBundle === "custom-build" && selectedModules.length > 0
         ? `• Needed Modules: ${selectedModules.join(", ")}`
         : null,
@@ -277,11 +314,11 @@ export default function HirePage() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Web Build Inquiry — ${activeTier.name} (${
+          subject: `Web Build Inquiry — ${activeTier.name} (${activeTierPriceLabel}) — ${
             clientName || "New Client"
-          })`,
-          from_name: clientName || "Augustus Studio Lead",
-          tier: `${activeTier.name} (${activeTier.price})`,
+          }`,
+          from_name: clientName || "SonbonHB Studio Lead",
+          tier: `${activeTier.name} (${activeTierPriceLabel})`,
           addons:
             selectedAddons.length > 0 ? selectedAddons.join(", ") : "None",
           custom_modules:
@@ -297,7 +334,7 @@ export default function HirePage() {
       if (result.success) {
         setSendStatus("sent");
         setStatusMessage(
-          "Brief delivered straight to Augustus's inbox! Expect a reply within 24 hrs."
+          "Brief delivered straight to SonbonHB's inbox! Expect a reply within 24 hrs."
         );
         setClientName("");
         setClientContact("");
@@ -331,7 +368,9 @@ export default function HirePage() {
   const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     TARGET_EMAIL
   )}&su=${encodeURIComponent(
-    `Web Build Inquiry — ${activeTier.name} (${clientName || "New Client"})`
+    `Web Build Inquiry — ${activeTier.name} (${activeTierPriceLabel}) — ${
+      clientName || "New Client"
+    }`
   )}&body=${encodeURIComponent(buildBriefText())}`;
 
   return (
@@ -342,7 +381,7 @@ export default function HirePage() {
           ZONE 1: EXTENDED GRAINY BEIGE HERO (Mobile-First Responsive)
       ================================================================= */}
       <div className="w-full relative overflow-hidden border-b-2 border-black hero-grainy-beige">
-        {/* Corner Art Cutouts (Hidden on Mobile, Visible on Tablet/Desktop) */}
+        {/* Corner Art Cutouts */}
         <div
           aria-hidden="true"
           className="hidden md:block absolute top-24 left-[4%] lg:left-[6%] w-32 lg:w-44 h-32 lg:h-44 pointer-events-none z-20 -rotate-6"
@@ -380,7 +419,7 @@ export default function HirePage() {
               </span>
 
               <span className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border-2 border-black bg-[#f2e2b6] font-mono text-[10px] sm:text-sm font-bold uppercase tracking-widest text-black shadow-[3px_3px_0px_#000000] rotate-1 sm:rotate-2">
-                TRANSPARENT PRICING
+                INR · TRANSPARENT PRICING
               </span>
             </div>
 
@@ -433,10 +472,10 @@ export default function HirePage() {
               <span className="inline-block px-2 sm:px-2.5 bg-[#E4E835] border-2 border-black">
                 soul &amp; speed
               </span>{" "}
-              - zero AI template sludge.
+              — zero AI-template sludge.
             </p>
 
-            {/* Action Buttons (Full-Width Thumb Targets on Mobile) */}
+            {/* Action Buttons */}
             <div className="w-full sm:w-auto mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-2 sm:px-0">
               <a
                 href="#bundles"
@@ -507,17 +546,26 @@ export default function HirePage() {
               </h2>
             </div>
 
-            <div className="self-start md:self-auto inline-flex items-center gap-2 px-3.5 py-2 border-2 border-black bg-[#f7f4ed] shadow-[3px_3px_0px_#000000] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black">
-              <span>50% TO START</span>
-              <span>·</span>
-              <span>50% ON LAUNCH</span>
+            <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+              {addonsTotal > 0 && (
+                <span className="px-3.5 py-2 border-2 border-black bg-[#E4E835] shadow-[3px_3px_0px_#000000] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black">
+                  ADD-ONS: +{formatINR(addonsTotal)} INCLUDED
+                </span>
+              )}
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 border-2 border-black bg-[#f7f4ed] shadow-[3px_3px_0px_#000000] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black">
+                <span>50% TO START</span>
+                <span>·</span>
+                <span>50% ON LAUNCH</span>
+              </div>
             </div>
           </div>
 
-          {/* 4 Polaroid Spec Cards: Clean Vertical Stack on Mobile -> 2-Col Tablet -> 4-Col Desktop */}
+          {/* 4 Polaroid Spec Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-7 items-stretch">
             {BUNDLES.map((tier) => {
               const isSelected = selectedBundle === tier.id;
+              const livePrice = getTierDisplayPrice(tier);
+
               return (
                 <div
                   key={tier.id}
@@ -562,13 +610,23 @@ export default function HirePage() {
                       {tier.name}
                     </h3>
 
-                    {/* INR Price Block */}
+                    {/* Dynamic INR Price Block */}
                     <div className="mt-2.5 sm:mt-3 pb-3.5 sm:pb-4 border-b-2 border-dashed border-black/30">
                       <div className="font-sans font-black text-3xl sm:text-4xl text-black tracking-tight">
-                        {tier.price}
+                        {livePrice}
                       </div>
+
+                      {addonsTotal > 0 && tier.basePrice !== null && (
+                        <div className="mt-1 inline-block px-2 py-0.5 bg-[#E4E835]/80 border border-black font-mono text-[10px] font-bold uppercase tracking-wider text-black">
+                          BASE {formatINR(tier.basePrice)} +{" "}
+                          {formatINR(addonsTotal)} ADD-ONS
+                        </div>
+                      )}
+
                       <div className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black/65 mt-1">
-                        {tier.priceSub}
+                        {selectedAddons.includes("72h Rush Delivery")
+                          ? "72h rush delivery · priority sprint"
+                          : tier.priceSub}
                       </div>
                     </div>
 
@@ -583,6 +641,19 @@ export default function HirePage() {
                             <Check className="w-3 h-3 stroke-[3] text-black" />
                           </span>
                           <span>{feat}</span>
+                        </li>
+                      ))}
+
+                      {/* Dynamically Appended Selected Add-Ons */}
+                      {selectedAddons.map((addonLabel) => (
+                        <li
+                          key={addonLabel}
+                          className="flex items-start gap-2.5 font-sans text-xs sm:text-sm font-bold text-black leading-snug"
+                        >
+                          <span className="mt-0.5 w-4 h-4 shrink-0 border border-black bg-[#E4E835] flex items-center justify-center">
+                            <Check className="w-3 h-3 stroke-[3] text-black" />
+                          </span>
+                          <span>+ {addonLabel}</span>
                         </li>
                       ))}
                     </ul>
@@ -638,7 +709,7 @@ export default function HirePage() {
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl font-bold text-black inline-block sm:-rotate-1"
                 >
-                  optional power-ups (tap to attach to brief)
+                  optional power-ups (tap to add directly to card prices)
                 </span>
               </div>
               <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-black/65">
@@ -666,7 +737,7 @@ export default function HirePage() {
                         {addon.label}
                       </div>
                       <div className="font-mono text-[11px] sm:text-xs font-bold opacity-90 mt-0.5">
-                        {addon.price} {active ? "· ADDED ✓" : ""}
+                        +{formatINR(addon.amount)} {active ? "· ADDED ✓" : ""}
                       </div>
                     </div>
                     <div
@@ -720,12 +791,12 @@ export default function HirePage() {
                   reply within 24 hrs
                 </span>
                 <span className="font-mono text-[11px] sm:text-xs font-bold uppercase text-black/65">
-                  SELECTED: {activeTier.name.toUpperCase()} ({activeTier.price})
+                  SELECTED: {activeTier.name.toUpperCase()} ({activeTierPriceLabel})
                 </span>
               </div>
             </div>
 
-            {/* Step 1: Tier Selector Pills (2x2 Grid on Mobile, Flex Row on Desktop) */}
+            {/* Step 1: Tier Selector Pills (Reflects Live Add-On Total) */}
             <div className="mt-5 sm:mt-6">
               <label className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-black block mb-2.5 sm:mb-3">
                 1. CHOOSE BUNDLE OR CUSTOM BUILD
@@ -747,7 +818,7 @@ export default function HirePage() {
                           : "bg-[#eae6de] hover:bg-[#DE9E48] text-black"
                       }`}
                     >
-                      {b.name} ({b.price})
+                      {b.name} ({getTierDisplayPrice(b)})
                     </button>
                   );
                 })}
@@ -792,7 +863,7 @@ export default function HirePage() {
               </div>
             )}
 
-            {/* Step 2: Client Details (16px Base Input Text Prevents iOS Auto-Zoom) */}
+            {/* Step 2: Client Details */}
             <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-black block mb-1.5">
@@ -848,7 +919,7 @@ export default function HirePage() {
               </div>
             )}
 
-            {/* Submit / Gmail Web / Copy Actions (Full-Width Stack on Mobile) */}
+            {/* Submit / Gmail Web / Copy Actions */}
             <div className="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-4 border-t border-black/20">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
@@ -884,7 +955,7 @@ export default function HirePage() {
                   className="w-full sm:w-auto justify-center px-5 py-3.5 border-2 border-black bg-[#f2e2b6] hover:bg-[#DE9E48] text-black font-mono text-xs sm:text-sm font-bold uppercase tracking-widest shadow-[4px_4px_0px_#000000] transition-colors inline-flex items-center gap-2"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>OPEN IN GMAIL</span>
+                  <span>OPEN ON WEB</span>
                 </a>
 
                 <button

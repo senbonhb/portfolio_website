@@ -2,7 +2,7 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://byaugustus.vercel.app";
+  const baseUrl = "https://sonbonhb.com";
 
   return {
     rules: [
@@ -12,7 +12,14 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
       {
-        userAgent: ["Googlebot", "Google-Extended", "Bingbot", "PerplexityBot", "GPTBot"],
+        userAgent: [
+          "Googlebot",
+          "Google-Extended",
+          "Bingbot",
+          "PerplexityBot",
+          "GPTBot",
+          "ClaudeBot",
+        ],
         allow: "/",
       },
     ],

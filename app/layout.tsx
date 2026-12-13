@@ -41,7 +41,7 @@ const beauRivage = Beau_Rivage({
   display: "swap",
 });
 
-const SITE_URL = "https://byaugustus.vercel.app";
+const SITE_URL = "https://sonbonhb.com";
 
 export const viewport: Viewport = {
   themeColor: "#e7e1d3",
@@ -55,12 +55,15 @@ export const metadata: Metadata = {
     google: "CplEQZsy2I2ENpP2s9iPlCx9aBTZiRalpB5U2XQYCsQ",
   },
   title: {
-    default: "Hiten Balara | Augustus",
-    template: "%s | Hiten Balara (Augustus)",
+    default:
+      "SENBON.HB - Hiten Balara | Mechatronics Architect, Robotics R&D & Web Studio",
+    template: "%s | SENBON.HB (Hiten Balara)",
   },
   description:
-    "Official portfolio of Hiten Balara (Augustus) — Jaipur-based Mechatronics Architect, Robotics R&D Engineer, and Founder of DevSora (AIC MUJ). Creator of RIO, SignifyAI, and high-craft web systems.",
+    "Official portfolio and web architecture studio of SENBON.HB (Hiten Balara, formerly Augustus) - Jaipur-based Mechatronics Architect, Robotics R&D Engineer, and Founder of DevSora (AIC MUJ). Creator of RIO, SignifyAI, VISOR, and bespoke Next.js web builds.",
   keywords: [
+    "SENBON.HB",
+    "sonbonhb.com",
     "Hiten Balara",
     "Augustus",
     "Augustus H.",
@@ -71,14 +74,18 @@ export const metadata: Metadata = {
     "Robotics Engineer Jaipur",
     "Manipal University Jaipur",
     "AIC MUJ",
-    "RIO Robotics Framework",
+    "RIO Open-Source Robotics Framework",
     "SignifyAI",
+    "VISOR",
+    "Neuraprox",
     "Physical AI",
     "Embedded Systems",
+    "Freelance Next.js Developer India",
+    "Custom Web Development INR",
   ],
-  authors: [{ name: "Hiten Balara", url: SITE_URL }],
-  creator: "Hiten Balara (Augustus)",
-  publisher: "DevSora",
+  authors: [{ name: "Hiten Balara (SENBON.HB)", url: SITE_URL }],
+  creator: "SENBON.HB - Hiten Balara",
+  publisher: "SENBON.HB & DevSora",
   alternates: {
     canonical: "/",
   },
@@ -97,19 +104,20 @@ export const metadata: Metadata = {
     type: "profile",
     firstName: "Hiten",
     lastName: "Balara",
-    username: "byaugustus",
+    username: "senbonhb",
     url: SITE_URL,
-    siteName: "Hiten Balara — By Augustus",
-    title: "Hiten Balara (Augustus) — Mechatronics Architect & DevSora Founder",
+    siteName: "SENBON.HB - Hiten Balara",
+    title:
+      "SENBON.HB (Hiten Balara) - Mechatronics Architect, DevSora Founder & Web Studio",
     description:
-      "Mechatronics architect & founder of DevSora. Building machines, robotics firmware, physical AI, and bespoke web experiences.",
+      "Jaipur-based Mechatronics Architect & Founder of DevSora (AIC MUJ). Building autonomous robotics, physical AI, and high-craft Next.js web experiences.",
     locale: "en_IN",
     images: [
       {
         url: "/hb.png",
         width: 1200,
         height: 630,
-        alt: "Hiten Balara (Augustus) — Mechatronics Architect & Founder of DevSora",
+        alt: "SENBON.HB - Hiten Balara | Mechatronics Architect & Founder of DevSora",
       },
     ],
   },
@@ -117,9 +125,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@byaugustus",
     creator: "@byaugustus",
-    title: "Hiten Balara (Augustus) — Mechatronics Architect & DevSora Founder",
+    title:
+      "SENBON.HB (Hiten Balara) - Mechatronics Architect & DevSora Founder",
     description:
-      "Mechatronics architect & founder of DevSora. Bridging bare-metal robotics, physical AI, and high-craft web engineering.",
+      "Mechatronics architect, robotics R&D engineer, and founder of DevSora. Bridging bare-metal hardware, physical AI, and high-craft web engineering.",
     images: ["/hb.png"],
   },
   category: "technology",
@@ -134,41 +143,67 @@ const jsonLdGraph = {
       name: "Hiten Balara",
       givenName: "Hiten",
       familyName: "Balara",
-      alternateName: ["Augustus", "Augustus H.", "By Augustus"],
+      alternateName: [
+        "SENBON.HB",
+        "Senbon HB",
+        "Augustus",
+        "Augustus H.",
+        "By Augustus",
+      ],
       url: SITE_URL,
+      mainEntityOfPage: {
+        "@id": `${SITE_URL}/#webpage`,
+      },
       image: `${SITE_URL}/hb.png`,
-      jobTitle: "Founder & Mechatronics Architect",
+      email: "mailto:by.augusuts.info@gmail.com",
+      jobTitle: [
+        "Founder & Mechatronics Architect",
+        "Robotics R&D Engineer",
+        "Full-Stack Web Architect",
+      ],
       description:
-        "Hiten Balara, professionally known as Augustus, is a Jaipur-based mechatronics architect, robotics R&D engineer, and founder of DevSora.",
-      worksFor: {
-        "@id": "https://devsora.com/#organization",
-      },
-      founder: {
-        "@id": "https://devsora.com/#organization",
-      },
+        "Hiten Balara, operating under the developer handle SENBON.HB (and formerly Augustus), is a Jaipur-based mechatronics architect, robotics R&D engineer, full-stack web builder, and founder of DevSora.",
+      worksFor: [
+        { "@id": "https://devsora.com/#organization" },
+        { "@id": `${SITE_URL}/#studio` },
+      ],
+      founder: [
+        { "@id": "https://devsora.com/#organization" },
+        { "@id": `${SITE_URL}/#studio` },
+      ],
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Manipal University Jaipur",
         sameAs: "https://jaipur.manipal.edu/",
       },
+      award: [
+        "Five-Time Hackathon Winner - School of Computer Science and Engineering, Manipal University Jaipur",
+        "MUJHackX Winner - SignifyAI Assistive Sign-Language-to-Voice System",
+      ],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Jaipur",
         addressRegion: "Rajasthan",
         addressCountry: "IN",
       },
+      nationality: {
+        "@type": "Country",
+        name: "India",
+      },
       knowsAbout: [
-        "Mechatronics",
-        "Robotics Engineering",
-        "Embedded Systems",
-        "RTOS Firmware",
-        "Physical AI",
-        "Custom PCB Design",
-        "Full-Stack Web Development",
-        "Next.js",
+        "Mechatronics Engineering",
+        "Robotics & Actuator Dynamics",
+        "Embedded Systems & RTOS Firmware",
+        "Physical AI & Edge Computer Vision",
+        "Custom PCB Design & Gate Drivers",
+        "Open-Source Robotics (RIO Framework)",
+        "Assistive Neural Interfaces (SignifyAI)",
+        "Next.js & Full-Stack Web Development",
+        "Interactive UI/UX & WebGL",
       ],
       sameAs: [
         "https://devsora.com",
+        "https://byaugustus.vercel.app",
         "https://linkedin.com/in/byaugustus",
         "https://github.com/byaugustus",
         "https://x.com/byaugustus",
@@ -180,12 +215,13 @@ const jsonLdGraph = {
       "@type": "Organization",
       "@id": "https://devsora.com/#organization",
       name: "DevSora",
+      alternateName: "DevSora Robotics",
       url: "https://devsora.com",
       founder: {
         "@id": `${SITE_URL}/#hiten-balara`,
       },
       description:
-        "Deep-tech robotics, autonomous systems, and assistive AI research & development company founded by Hiten Balara (Augustus) at AIC MUJ, Jaipur.",
+        "Deep-tech robotics, autonomous systems, assistive technology, and healthcare biosensing R&D venture founded by Hiten Balara (SENBON.HB) and pre-incubated at Atal Incubation Centre – Manipal University Jaipur (AIC MUJ).",
       location: {
         "@type": "Place",
         name: "Atal Incubation Centre – Manipal University Jaipur (AIC MUJ)",
@@ -205,29 +241,115 @@ const jsonLdGraph = {
       ],
     },
     {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#studio`,
+      name: "SENBON.HB Web Architecture & Engineering Studio",
+      alternateName: ["SENBON.HB", "By Augustus Studio"],
+      url: `${SITE_URL}/hire`,
+      founder: {
+        "@id": `${SITE_URL}/#hiten-balara`,
+      },
+      email: "by.augusuts.info@gmail.com",
+      priceRange: "₹4,999 – ₹24,999+",
+      currenciesAccepted: "INR",
+      areaServed: ["IN", "Worldwide"],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jaipur",
+        addressRegion: "Rajasthan",
+        addressCountry: "IN",
+      },
+      description:
+        "Bespoke Next.js websites, interactive brand portfolios, and full-stack web applications engineered by Hiten Balara (SENBON.HB) with transparent INR packages and custom scoped builds.",
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "Hiten Balara (Augustus) — Portfolio & Studio",
+      name: "SENBON.HB - Hiten Balara Portfolio & Web Studio",
+      alternateName: ["SENBON.HB", "sonbonhb.com"],
       description:
-        "Official portfolio and web engineering studio of Hiten Balara (Augustus), founder of DevSora.",
+        "Official portfolio, hardware R&D archive, and web development studio of Hiten Balara (SENBON.HB), founder of DevSora.",
       publisher: {
         "@id": `${SITE_URL}/#hiten-balara`,
       },
       inLanguage: "en-IN",
     },
     {
-      "@type": "SoftwareApplication",
-      name: "RIO Open-Source Robotics Framework",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Linux, RTOS",
-      author: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: SITE_URL,
+      name: "SENBON.HB - Hiten Balara | Mechatronics Architect & Founder of DevSora",
+      isPartOf: {
+        "@id": `${SITE_URL}/#website`,
+      },
+      about: {
         "@id": `${SITE_URL}/#hiten-balara`,
       },
-      publisher: {
-        "@id": "https://devsora.com/#organization",
-      },
-      url: "https://devsora.com/projects/rio",
+      significantLink: [`${SITE_URL}/hire`, "https://devsora.com"],
+    },
+    {
+      "@type": "ItemList",
+      name: "Flagship Engineering & Robotics Systems by Hiten Balara (SENBON.HB)",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "RIO Open-Source Robotics Framework",
+            applicationCategory: "Robotics & Spatial AI",
+            operatingSystem: "Linux, RTOS",
+            author: { "@id": `${SITE_URL}/#hiten-balara` },
+            publisher: { "@id": "https://devsora.com/#organization" },
+            url: "https://devsora.com/projects/rio",
+            description:
+              "Open-source spatial assistant and custom physical actuator platform engineered to eliminate workspace friction.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "SignifyAI (SonoAI)",
+            applicationCategory: "Assistive Healthcare AI",
+            author: { "@id": `${SITE_URL}/#hiten-balara` },
+            publisher: { "@id": "https://devsora.com/#organization" },
+            url: "https://devsora.com/projects/signify-ai",
+            description:
+              "Sub-15ms edge neural sign-language-to-voice translation system delivering real-time conversational speech synthesis.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "VISOR Spatial Perception Pipeline",
+            applicationCategory: "Autonomous Systems",
+            author: { "@id": `${SITE_URL}/#hiten-balara` },
+            publisher: { "@id": "https://devsora.com/#organization" },
+            url: "https://devsora.com/projects/visor",
+            description:
+              "Edge-accelerated spatial awareness and real-time point-cloud vectoring running on local silicon.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "Neuraprox Biosensing Telemetry",
+            applicationCategory: "Healthcare Telemetry",
+            author: { "@id": `${SITE_URL}/#hiten-balara` },
+            publisher: { "@id": "https://devsora.com/#organization" },
+            url: "https://devsora.com/projects/neuraprox",
+            description:
+              "Non-invasive neural biosensing arrays and high-fidelity physiological signal telemetry.",
+          },
+        },
+      ],
     },
   ],
 };

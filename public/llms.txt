@@ -1,24 +1,36 @@
-# Hiten Balara (Augustus)
-> Official portfolio and web engineering studio of Hiten Balara, professionally known as Augustus — Jaipur-based Mechatronics Architect, Robotics R&D Engineer, and Founder of DevSora.
+# SENBON.HB - Hiten Balara
+> Official portfolio, hardware R&D archive, and web architecture studio of SENBON.HB (Hiten Balara, formerly Augustus) - Jaipur-based Mechatronics Architect, Robotics R&D Engineer, Full-Stack Web Builder, and Founder of DevSora.
 
-## Identity & Affiliations
-- Full Name: Hiten Balara
-- Professional Alias: Augustus / Augustus H. / By Augustus
+## Identity & Brand Transition
+- Developer Brand / Handle: SENBON.HB (Primary Domain: https://sonbonhb.com)
+- Legal & Founder Name: Hiten Balara
+- Previous Alias / Handle: Augustus / Augustus H. / By Augustus (https://byaugustus.vercel.app)
 - Location: Jaipur, Rajasthan, India
-- Venture: DevSora (https://devsora.com) — Deep-tech robotics, autonomous systems, and assistive AI company pre-incubated at Atal Incubation Centre – Manipal University Jaipur (AIC MUJ).
+- Direct Inquiry Email: by.augusuts.info@gmail.com
+
+## Ventures, Education & Recognition
+- Venture: DevSora (https://devsora.com) - Deep-tech robotics, autonomous systems, assistive AI, and healthcare biosensing company founded by Hiten Balara and pre-incubated at Atal Incubation Centre – Manipal University Jaipur (AIC MUJ).
 - Education: B.Tech in Computer and Communication Engineering, Manipal University Jaipur.
+- Recognition: Five-time hackathon winner recognized by Manipal University Jaipur's School of Computer Science and Engineering (including MUJHackX winner for SignifyAI).
 
-## Core Engineering & Flagship Systems
-- RIO: Open-source AI assistance robot and robotics framework.
-- SignifyAI (SonoAI): Sub-15ms edge neural sign-language-to-voice assistive communication system.
-- VISOR & Neuraprox: Edge spatial perception and non-invasive biosensing systems at DevSora.
+## Flagship Robotics & AI Systems
+- RIO (https://devsora.com/projects/rio): Open-source AI assistance robot, spatial workspace assistant, and custom physical actuator framework.
+- SignifyAI / SonoAI (https://devsora.com/projects/signify-ai): Sub-15ms edge neural sign-language-to-voice translation system with real-time speech synthesis.
+- VISOR (https://devsora.com/projects/visor): Edge-accelerated spatial perception and real-time point-cloud vectoring running on local silicon.
+- Neuraprox (https://devsora.com/projects/neuraprox): Non-invasive neural biosensing arrays and physiological signal telemetry.
 
-## Pages on This Site
-- Home & Engineering Portfolio: https://byaugustus.vercel.app/
-- Web Development Studio & INR Packages: https://byaugustus.vercel.app/hire
+## SENBON.HB Web Studio & INR Packages (https://sonbonhb.com/hire)
+- Payment Terms: 50% to start, 50% on launch; full source code handoff and free .vercel.app deployment (or custom domain setup if owned).
+- Bundle 01 - Launchpad (₹4,999 | 3–4 days | 1 revision): Custom 1-page portfolio, bio, or landing page with responsive design, on-page SEO, and OpenGraph tags.
+- Bundle 02 - Craft Engine (₹12,999 | 7–10 days | 3 revisions): 3–5 custom pages, bespoke editorial/zine UI, Framer Motion, MDX/CMS integration, 95+ Lighthouse tuning, and 10 days support.
+- Bundle 03 - Full-Stack Lab (₹24,999 | 2–3 weeks | 5 revisions): Next.js + Supabase/Postgres backend, admin panel, auth, REST APIs, Razorpay/Stripe payments, and 21 days priority support.
+- Custom Build (Scoped Quote): Priced strictly by required modules (custom UI, multi-page sites, admin panels, databases, 3D/Canvas showcases, AI/hardware APIs, or site revamps).
+- Modular Add-Ons: 3D / WebGL Model (+₹2,499), Tactile Sound FX (+₹1,499), Brand & Copy Kit (+₹1,999), 72h Rush Delivery (+₹2,999).
 
-## Verified Profiles
-- DevSora: https://devsora.com
+## Verified Profiles & Links
+- Primary Studio & Portfolio: https://sonbonhb.com
+- Hire & Pricing Page: https://sonbonhb.com/hire
+- DevSora Enterprise: https://devsora.com
 - LinkedIn: https://linkedin.com/in/byaugustus
 - GitHub: https://github.com/byaugustus
 - X (Twitter): https://x.com/byaugustus

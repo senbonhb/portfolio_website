@@ -234,7 +234,7 @@ export default function HomePage() {
               </svg>
             </div>
 
-            {/* Large Hand-Framed AUGUSTUS Title */}
+            {/* Large Hand-Framed SenbonHB Title */}
             <div className="relative inline-block px-8 sm:px-16 lg:px-24 py-5 sm:py-8">
               <div
                 aria-hidden="true"
@@ -249,7 +249,7 @@ export default function HomePage() {
                 className="font-serif font-black text-6xl sm:text-8xl md:text-9xl lg:text-[8.5rem] tracking-tight uppercase leading-none text-black relative z-10"
                 style={{ textShadow: "5px 5px 0px rgba(0, 0, 0, 0.1)" }}
               >
-                AUGUSTUS
+                SENBON.HB
               </h1>
             </div>
 
@@ -339,8 +339,8 @@ export default function HomePage() {
             {/* Action Buttons */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
-                href="/Augustus_CV.pdf"
-                download="Augustus_CV.pdf"
+                href="/SonbonHB_CV.pdf"
+                download="SonbonHB_CV.pdf"
                 onMouseEnter={() => sound.play("hover-tick")}
                 onClick={() => sound.play("key-click")}
                 className="px-6 py-3.5 border-2 border-black bg-[#111111] hover:bg-[#B82929] text-[#eae6de] hover:text-[#f7f3eb] font-mono text-xs sm:text-sm font-bold uppercase tracking-widest shadow-[4px_4px_0px_#DE9E48] transition-colors inline-flex items-center gap-2"
@@ -432,8 +432,8 @@ export default function HomePage() {
                     mechatronics architect
                   </span>{" "}
                   who started by tearing apart motors &amp; circuits just to see
-                  how machines think. ✨ I treat schematics like
-                  sketchbooks—obsessing over tactile craft, bare-metal control,
+                  how machines think. I treat schematics like
+                  sketchbooks, obsessing over tactile craft, bare-metal control,
                   and building robotics &amp; assistive tech that feel genuinely
                   alive.
                 </p>

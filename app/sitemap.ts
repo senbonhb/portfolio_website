@@ -2,7 +2,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://byaugustus.vercel.app";
+  const baseUrl = "https://sonbonhb.com";
   const lastModified = new Date();
 
   return [
@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/hire`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.85,
+      priority: 0.9,
     },
   ];
 }
