@@ -2,7 +2,7 @@
 > Official portfolio, hardware R&D archive, and web architecture studio of SENBON.HB (Hiten Balara, formerly Augustus) - Jaipur-based Mechatronics Architect, Robotics R&D Engineer, Full-Stack Web Builder, and Founder of DevSora.
 
 ## Identity & Brand Transition
-- Developer Brand / Handle: SENBON.HB (Primary Domain: https://sonbonhb.com)
+- Developer Brand / Handle: SENBON.HB (Primary Domain: https://senbonhb.com)
 - Legal & Founder Name: Hiten Balara
 - Previous Alias / Handle: Augustus / Augustus H. / By Augustus (https://byaugustus.vercel.app)
 - Location: Jaipur, Rajasthan, India
@@ -19,7 +19,7 @@
 - VISOR (https://devsora.com/projects/visor): Edge-accelerated spatial perception and real-time point-cloud vectoring running on local silicon.
 - Neuraprox (https://devsora.com/projects/neuraprox): Non-invasive neural biosensing arrays and physiological signal telemetry.
 
-## SENBON.HB Web Studio & INR Packages (https://sonbonhb.com/hire)
+## SENBON.HB Web Studio & INR Packages (https://senbonhb.com/hire)
 - Payment Terms: 50% to start, 50% on launch; full source code handoff and free .vercel.app deployment (or custom domain setup if owned).
 - Bundle 01 - Launchpad (₹4,999 | 3–4 days | 1 revision): Custom 1-page portfolio, bio, or landing page with responsive design, on-page SEO, and OpenGraph tags.
 - Bundle 02 - Craft Engine (₹12,999 | 7–10 days | 3 revisions): 3–5 custom pages, bespoke editorial/zine UI, Framer Motion, MDX/CMS integration, 95+ Lighthouse tuning, and 10 days support.
@@ -28,8 +28,8 @@
 - Modular Add-Ons: 3D / WebGL Model (+₹2,499), Tactile Sound FX (+₹1,499), Brand & Copy Kit (+₹1,999), 72h Rush Delivery (+₹2,999).
 
 ## Verified Profiles & Links
-- Primary Studio & Portfolio: https://sonbonhb.com
-- Hire & Pricing Page: https://sonbonhb.com/hire
+- Primary Studio & Portfolio: https://senbonhb.com
+- Hire & Pricing Page: https://senbonhb.com/hire
 - DevSora Enterprise: https://devsora.com
 - LinkedIn: https://linkedin.com/in/byaugustus
 - GitHub: https://github.com/byaugustus

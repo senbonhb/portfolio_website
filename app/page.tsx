@@ -249,7 +249,7 @@ export default function HomePage() {
                 className="font-serif font-black text-6xl sm:text-8xl md:text-9xl lg:text-[8.5rem] tracking-tight uppercase leading-none text-black relative z-10"
                 style={{ textShadow: "5px 5px 0px rgba(0, 0, 0, 0.1)" }}
               >
-                SENBON.HB
+                SENBON
               </h1>
             </div>
 

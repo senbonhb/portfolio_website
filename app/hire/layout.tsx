@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Next.js Developer India Pricing",
     "Portfolio Website Development INR",
     "Custom Web App Development India",
-    "sonbonhb.com hire",
+    "senbonhb.com hire",
   ],
   alternates: {
     canonical: "/hire",

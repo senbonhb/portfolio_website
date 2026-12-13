@@ -263,7 +263,7 @@ export default function HirePage() {
     ).map((a) => `${a.label} (+${formatINR(a.amount)})`);
 
     const lines = [
-      `Hi SonbonHB - I want to commission a web build.`,
+      `Hi SenbonHB - I want to commission a web build.`,
       ``,
       `• Selected Tier: ${activeTier.name} (${
         activeTier.basePrice !== null
@@ -317,7 +317,7 @@ export default function HirePage() {
           subject: `Web Build Inquiry — ${activeTier.name} (${activeTierPriceLabel}) — ${
             clientName || "New Client"
           }`,
-          from_name: clientName || "SonbonHB Studio Lead",
+          from_name: clientName || "SenbonHB Studio Lead",
           tier: `${activeTier.name} (${activeTierPriceLabel})`,
           addons:
             selectedAddons.length > 0 ? selectedAddons.join(", ") : "None",
@@ -334,7 +334,7 @@ export default function HirePage() {
       if (result.success) {
         setSendStatus("sent");
         setStatusMessage(
-          "Brief delivered straight to SonbonHB's inbox! Expect a reply within 24 hrs."
+          "Brief delivered straight to SenbonHB's inbox! Expect a reply within 24 hrs."
         );
         setClientName("");
         setClientContact("");
