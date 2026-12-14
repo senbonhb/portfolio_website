@@ -22,7 +22,7 @@ export default function Footer() {
             textShadow: "5px 5px 0px rgba(0, 0, 0, 0.14)",
           }}
         >
-          AUGUSTUS
+          SENBON
         </span>
       </div>
 
