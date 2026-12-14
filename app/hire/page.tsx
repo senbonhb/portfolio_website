@@ -20,7 +20,7 @@ import { sound } from "@/lib/soundEngine";
 const WEB3FORMS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "18b56a25-517a-416f-9dd5-ea96d7ea6a13";
 
-const TARGET_EMAIL = "by.augusuts.info@gmail.com";
+const TARGET_EMAIL = "hello@senbonhb.com";
 
 const formatINR = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
@@ -262,7 +262,7 @@ export default function HirePage() {
     ).map((a) => `${a.label} (+${formatINR(a.amount)})`);
 
     const lines = [
-      `Hi SenbonHB - I want to commission a web build.`,
+      `Hi Senbon - I want to commission a web build.`,
       ``,
       `• Selected Tier: ${activeTier.name} (${
         activeTier.basePrice !== null

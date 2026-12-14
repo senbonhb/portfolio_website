@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Copy, Check, Mail, ArrowUpRight } from "lucide-react";
 import { sound } from "@/lib/soundEngine";
 
-const EMAIL = "hb.singh.choudhary@gmail.com";
+const EMAIL = "hello@senbonhb.com";
 
 const SOCIAL_CARDS = [
   {

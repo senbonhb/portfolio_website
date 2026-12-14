@@ -155,7 +155,7 @@ const jsonLdGraph = {
         "@id": `${SITE_URL}/#webpage`,
       },
       image: `${SITE_URL}/hb.png`,
-      email: "mailto:by.augusuts.info@gmail.com",
+      email: "mailto:hello@senbonhb.com",
       jobTitle: [
         "Founder & Mechatronics Architect",
         "Robotics R&D Engineer",
@@ -249,7 +249,7 @@ const jsonLdGraph = {
       founder: {
         "@id": `${SITE_URL}/#hiten-balara`,
       },
-      email: "by.augusuts.info@gmail.com",
+      email: "hello@senbonhb.com",
       priceRange: "₹4,999 – ₹24,999+",
       currenciesAccepted: "INR",
       areaServed: ["IN", "Worldwide"],
