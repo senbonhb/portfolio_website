@@ -11,8 +11,8 @@ const EMAIL = "hb.singh.choudhary@gmail.com";
 const SOCIAL_CARDS = [
   {
     platform: "GITHUB",
-    handle: "@byaugustus",
-    href: "https://github.com/byaugustus",
+    handle: "@senbonhb",
+    href: "https://github.com/senbonhb",
     stripe: "bg-[#247034]",
     hoverBg: "hover:bg-[#247034]/15",
     tilt: "lg:-rotate-1",
