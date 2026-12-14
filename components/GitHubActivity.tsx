@@ -21,7 +21,7 @@ interface RepoItem {
   html_url: string;
 }
 
-const GITHUB_USERNAME = "byaugustus";
+const GITHUB_USERNAME = "senbonhb";
 const CACHE_KEY = `gh_activity_2d_iso_${GITHUB_USERNAME}_v1`;
 const CACHE_TTL_MS = 1000 * 60 * 60; // 1 hour
 

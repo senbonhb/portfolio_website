@@ -66,8 +66,8 @@ const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Vision Engine", value: "YOLOv8 Real-Time" },
       { label: "Control Mode", value: "Voice + Motion Presets" },
     ],
-    repoUrl: "https://github.com/BYAUGUSTUS/6-DOF-Voice-Controlled-Robotic-Arm",
-    docsUrl: "https://github.com/BYAUGUSTUS",
+    repoUrl: "https://github.com/senbonhb/6-DOF-Voice-Controlled-Robotic-Arm",
+    docsUrl: "https://github.com/senbonhb",
   },
   {
     slug: "sonoai-signify",
@@ -94,8 +94,8 @@ const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Domain", value: "Accessibility Tech" },
       { label: "Status", value: "V1 Completed" },
     ],
-    repoUrl: "https://github.com/BYAUGUSTUS/SignifyAI",
-    docsUrl: "https://github.com/BYAUGUSTUS",
+    repoUrl: "https://github.com/senbonhb/SignifyAI",
+    docsUrl: "https://github.com/senbonhb",
   },
   {
     slug: "phoenix-deck",
@@ -122,8 +122,8 @@ const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Field Interfaces", value: "RF, IoT & Robotics I/O" },
       { label: "Enclosure", value: "Custom CAD Assembly" },
     ],
-    repoUrl: "https://github.com/BYAUGUSTUS/PhoenixDeck",
-    docsUrl: "https://github.com/BYAUGUSTUS",
+    repoUrl: "https://github.com/senbonhb/PhoenixDeck",
+    docsUrl: "https://github.com/senbonhb",
   },
   {
     slug: "l1n16r-v3",
@@ -150,8 +150,8 @@ const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Control Law", value: "ADRC + PID + Profiling" },
       { label: "Actuation", value: "N20 Encoders + TB6612" },
     ],
-    repoUrl: "https://github.com/BYAUGUSTUS/L1N16R-V3",
-    docsUrl: "https://github.com/BYAUGUSTUS",
+    repoUrl: "https://github.com/senbonhb/L1N16R-V3",
+    docsUrl: "https://github.com/senbonhb",
   },
 ];
 
@@ -253,7 +253,7 @@ export default function WorkSection() {
             </div>
 
             <Link
-              href="https://github.com/BYAUGUSTUS"
+              href="https://github.com/senbonhb"
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => sound.play("hover-tick")}
