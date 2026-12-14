@@ -461,7 +461,7 @@ export default function HomePage() {
 
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-4 font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">
                   <Link
-                    href="https://leetcode.com/u/by_augustus/"
+                    href="https://leetcode.com/u/senbon/"
                     target="_blank"
                     rel="noopener noreferrer"
                     onMouseEnter={() => sound.play("hover-tick")}
